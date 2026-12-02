@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>パワプロ選手査定データ入力フォーム</title>
+    <link rel="stylesheet" href="css/script.css" />
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>⚾ パワプロ選手査定データ入力</h1>
+            <p>1欄につき1つの値を入力してください。単位や表記は出力時に自動付与されます。</p>
+        </header>
+
+        <div class="tabs">
+            <button type="button" class="tab-btn active" onclick="switchTab('batter')">打者（野手）版</button>
+            <button type="button" class="tab-btn" onclick="switchTab('pitcher')">投手版</button>
+        </div>
+
+        <!-- ==================== 打者フォーム ==================== -->
+        <form id="batterForm" class="form-section active" oninput="onFormInput()">
+            <div class="card">
+                <h2>1. 基本プロフィール・起用</h2>
+                <div class="grid">
+                    <div class="field"><label>選手名・モデル</label><input type="text" data-label="選手名・モデル"
+                            placeholder="架空選手A" /></div>
+                    <div class="field">
+                        <label>利き投打</label>
+                        <select data-label="利き投打">
+                            <option value="">未選択</option>
+                            <option value="右投右打">右投右打</option>
+                            <option value="右投左打">右投左打</option>
+                            <option value="右投両打">右投両打</option>
+                            <option value="左投左打">左投左打</option>
+                            <option value="左投右打">左投右打</option>
+                            <option value="左投両打">左投両打</option>
+                        </select>
+                    </div>
+                    <div class="field"><label>メインポジション</label><input type="text" data-label="メインポジション"
+                            placeholder="遊撃手" /></div>
+                    <div class="field"><label>サブポジ1</label><input type="text" data-label="サブポジ1" placeholder="二塁手" />
+                    </div>
+                    <div class="field"><label>サブポジ1 守備イニング</label><input type="number" step="any"
+                            data-label="サブポジ1 守備イニング" data-unit="回" placeholder="120" /></div>
+                    <div class="field"><label>サブポジ2</label><input type="text" data-label="サブポジ2" placeholder="三塁手" />
+                    </div>
+                    <div class="field"><label>サブポジ2 守備イニング</label><input type="number" step="any"
+                            data-label="サブポジ2 守備イニング" data-unit="回" placeholder="30" /></div>
+                    <div class="field"><label>試合数</label><input type="number" step="1" data-label="試合数" data-unit="試合"
+                            placeholder="143" /></div>
+                    <div class="field"><label>打席数</label><input type="number" step="1" data-label="打席数" data-unit="打席"
+                            placeholder="610" /></div>
+                    <div class="field"><label>主な打順</label><input type="number" step="1" min="1" max="9"
+                            data-label="主な打順" data-prefix="" data-unit="番" placeholder="3" /></div>
+                    <div class="field"><label>主な打順の割合</label><input type="number" step="any" data-label="主な打順の割合"
+                            data-unit="%" placeholder="70" /></div>
+                    <div class="field"><label>代打 打数</label><input type="number" step="1" data-label="代打 打数"
+                            data-unit="打数" placeholder="15" /></div>
+                    <div class="field"><label>代打 安打数</label><input type="number" step="1" data-label="代打 安打数"
+                            data-unit="安打" placeholder="5" /></div>
+                    <div class="field"><label>怪我・稼働状況</label><input type="text" data-label="怪我・稼働状況"
+                            placeholder="3年連続130試合以上" /></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>2. 基礎打撃・打球指標</h2>
+                <div class="grid">
+                    <div class="field"><label>打率</label><input type="number" step="0.001" data-label="打率"
+                            data-format="avg" placeholder="0.302" /></div>
+                    <div class="field"><label>本塁打</label><input type="number" step="1" data-label="本塁打" data-unit="本"
+                            placeholder="28" /></div>
+                    <div class="field"><label>打点</label><input type="number" step="1" data-label="打点" data-unit="打点"
+                            placeholder="92" /></div>
+                    <div class="field"><label>安打数</label><input type="number" step="1" data-label="安打数" data-unit="安打"
+                            placeholder="165" /></div>
+                    <div class="field"><label>二塁打</label><input type="number" step="1" data-label="二塁打" data-unit="本"
+                            placeholder="32" /></div>
+                    <div class="field"><label>三塁打</label><input type="number" step="1" data-label="三塁打" data-unit="本"
+                            placeholder="3" /></div>
+                    <div class="field"><label>長打率</label><input type="number" step="0.001" data-label="長打率"
+                            data-format="avg" placeholder="0.525" /></div>
+                    <div class="field"><label>OPS</label><input type="number" step="0.001" data-label="OPS"
+                            data-format="avg" placeholder="0.910" /></div>
+                    <div class="field"><label>ISO（長打率-打率）</label><input type="number" step="0.001" data-label="ISO"
+                            data-format="avg" placeholder="0.223" /></div>
+                    <div class="field"><label>BB%（四球率）</label><input type="number" step="any" data-label="BB%"
+                            data-unit="%" placeholder="11.5" /></div>
+                    <div class="field"><label>K%（三振率）</label><input type="number" step="any" data-label="K%"
+                            data-unit="%" placeholder="16.0" /></div>
+                    <div class="field"><label>ゴロ率（GB%）</label><input type="number" step="any" data-label="ゴロ率(GB%)"
+                            data-unit="%" placeholder="42" /></div>
+                    <div class="field"><label>フライ率（FB%）</label><input type="number" step="any" data-label="フライ率(FB%)"
+                            data-unit="%" placeholder="38" /></div>
+                    <div class="field"><label>ライナー率（LD%）</label><input type="number" step="any" data-label="ライナー率(LD%)"
+                            data-unit="%" placeholder="20" /></div>
+                    <div class="field"><label>内野フライ率（IFFB%）</label><input type="number" step="any"
+                            data-label="内野フライ率(IFFB%)" data-unit="%" placeholder="8" /></div>
+                    <div class="field"><label>引っ張り率（Pull%）</label><input type="number" step="any"
+                            data-label="引っ張り率(Pull%)" data-unit="%" placeholder="45" /></div>
+                    <div class="field"><label>センター率（Cent%）</label><input type="number" step="any"
+                            data-label="センター率(Cent%)" data-unit="%" placeholder="35" /></div>
+                    <div class="field"><label>流し打ち率（Oppo%）</label><input type="number" step="any"
+                            data-label="流し打ち率(Oppo%)" data-unit="%" placeholder="20" /></div>
+                    <div class="field"><label>引っ張り方向 本塁打</label><input type="number" step="1" data-label="引っ張り方向 本塁打"
+                            data-unit="本" placeholder="18" /></div>
+                    <div class="field"><label>センター方向 本塁打</label><input type="number" step="1" data-label="センター方向 本塁打"
+                            data-unit="本" placeholder="7" /></div>
+                    <div class="field"><label>流し方向 本塁打</label><input type="number" step="1" data-label="流し方向 本塁打"
+                            data-unit="本" placeholder="3" /></div>
+                    <div class="field"><label>平均打球速度</label><input type="number" step="any" data-label="平均打球速度"
+                            data-unit="km/h" placeholder="148" /></div>
+                    <div class="field"><label>最高打球速度</label><input type="number" step="any" data-label="最高打球速度"
+                            data-unit="km/h" placeholder="172" /></div>
+                    <div class="field"><label>平均打球角度</label><input type="number" step="any" data-label="平均打球角度"
+                            data-unit="度" placeholder="14" /></div>
+                    <div class="field"><label>バレル率</label><input type="number" step="any" data-label="バレル率"
+                            data-unit="%" placeholder="12.5" /></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>3. 走塁・守備データ</h2>
+                <div class="grid">
+                    <div class="field"><label>盗塁数</label><input type="number" step="1" data-label="盗塁数" data-unit="盗塁"
+                            placeholder="22" /></div>
+                    <div class="field"><label>盗塁死数</label><input type="number" step="1" data-label="盗塁死数" data-unit="死"
+                            placeholder="4" /></div>
+                    <div class="field"><label>UBR（走塁得点）</label><input type="number" step="any" data-label="UBR"
+                            data-format="signed" placeholder="3.5" /></div>
+                    <div class="field"><label>一塁到達タイム</label><input type="number" step="any" data-label="一塁到達タイム"
+                            data-unit="秒" placeholder="3.95" /></div>
+                    <div class="field"><label>内野安打数</label><input type="number" step="1" data-label="内野安打数"
+                            data-unit="本" placeholder="18" /></div>
+                    <div class="field"><label>失策数</label><input type="number" step="1" data-label="失策数" data-unit="個"
+                            placeholder="8" /></div>
+                    <div class="field"><label>守備率</label><input type="number" step="0.001" data-label="守備率"
+                            data-format="avg" placeholder="0.986" /></div>
+                    <div class="field"><label>UZR</label><input type="number" step="any" data-label="UZR"
+                            data-format="signed" placeholder="8.2" /></div>
+                    <div class="field"><label>DRS</label><input type="number" step="any" data-label="DRS"
+                            data-format="signed" placeholder="10" /></div>
+                    <div class="field"><label>補殺数</label><input type="number" step="1" data-label="補殺数" data-unit="個"
+                            placeholder="7" /></div>
+                    <div class="field"><label>送球傾向メモ</label><input type="text" data-label="送球傾向メモ"
+                            placeholder="送球エラーやや多め" /></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>4. 特殊能力判定用（シチュエーション別）</h2>
+                <div class="grid">
+                    <div class="field"><label>対右投手 打率</label><input type="number" step="0.001" data-label="対右投手 打率"
+                            data-format="avg" placeholder="0.290" /></div>
+                    <div class="field"><label>対右投手 OPS</label><input type="number" step="0.001" data-label="対右投手 OPS"
+                            data-format="avg" placeholder="0.880" /></div>
+                    <div class="field"><label>対左投手 打率</label><input type="number" step="0.001" data-label="対左投手 打率"
+                            data-format="avg" placeholder="0.335" /></div>
+                    <div class="field"><label>対左投手 OPS</label><input type="number" step="0.001" data-label="対左投手 OPS"
+                            data-format="avg" placeholder="0.980" /></div>
+                    <div class="field"><label>得点圏打率</label><input type="number" step="0.001" data-label="得点圏打率"
+                            data-format="avg" placeholder="0.340" /></div>
+                    <div class="field"><label>満塁時 打数</label><input type="number" step="1" data-label="満塁時 打数"
+                            data-unit="打数" placeholder="12" /></div>
+                    <div class="field"><label>満塁時 安打数</label><input type="number" step="1" data-label="満塁時 安打数"
+                            data-unit="安打" placeholder="5" /></div>
+                    <div class="field"><label>満塁時 本塁打</label><input type="number" step="1" data-label="満塁時 本塁打"
+                            data-unit="本" placeholder="2" /></div>
+                    <div class="field"><label>サヨナラ安打・本塁打数</label><input type="number" step="1" data-label="サヨナラ安打・本塁打数"
+                            data-unit="本" placeholder="2" /></div>
+                    <div class="field"><label>決勝打数</label><input type="number" step="1" data-label="決勝打数" data-unit="回"
+                            placeholder="14" /></div>
+                    <div class="field"><label>初球打率</label><input type="number" step="0.001" data-label="初球打率"
+                            data-format="avg" placeholder="0.380" /></div>
+                    <div class="field"><label>2ストライク時 打率</label><input type="number" step="0.001"
+                            data-label="2ストライク時 打率" data-format="avg" placeholder="0.230" /></div>
+                    <div class="field"><label>ストレート打率</label><input type="number" step="0.001" data-label="ストレート打率"
+                            data-format="avg" placeholder="0.320" /></div>
+                    <div class="field"><label>変化球打率</label><input type="number" step="0.001" data-label="変化球打率"
+                            data-format="avg" placeholder="0.280" /></div>
+                    <div class="field"><label>得意コース</label><input type="text" data-label="得意コース"
+                            placeholder="インコース高め" /></div>
+                    <div class="field"><label>苦手コース</label><input type="text" data-label="苦手コース"
+                            placeholder="アウトコース低め" /></div>
+                    <div class="field"><label>犠打数</label><input type="number" step="1" data-label="犠打数" data-unit="犠打"
+                            placeholder="2" /></div>
+                    <div class="field"><label>死球数</label><input type="number" step="1" data-label="死球数" data-unit="死球"
+                            placeholder="9" /></div>
+                    <div class="field"><label>併殺打数</label><input type="number" step="1" data-label="併殺打数" data-unit="併殺"
+                            placeholder="11" /></div>
+                    <div class="field"><label>猛打賞回数</label><input type="number" step="1" data-label="猛打賞回数"
+                            data-unit="回" placeholder="14" /></div>
+                    <div class="field"><label>月別成績・調子の波</label><input type="text" data-label="月別成績・調子の波"
+                            placeholder="夏場に強い" /></div>
+                </div>
+                <div class="grid-wide field-mt">
+                    <div class="field">
+                        <label>その他プレースタイル・要望（自由記述）</label>
+                        <textarea data-label="プレースタイル・要望"
+                            placeholder="フルスイングが持ち味の引っ張り強打者。チャンスに強く、積極盗塁・積極走塁のイメージで作成してほしい。"></textarea>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <!-- ==================== 投手フォーム ==================== -->
+        <form id="pitcherForm" class="form-section" oninput="onFormInput()">
+            <div class="card">
+                <h2>1. 基本プロフィール・起用</h2>
+                <div class="grid">
+                    <div class="field"><label>選手名・モデル</label><input type="text" data-label="選手名・モデル"
+                            placeholder="架空投手B" /></div>
+                    <div class="field">
+                        <label>利き腕</label>
+                        <select data-label="利き腕">
+                            <option value="">未選択</option>
+                            <option value="右投">右投</option>
+                            <option value="左投">左投</option>
+                        </select>
+                    </div>
+                    <div class="field"><label>投球フォーム</label><input type="text" data-label="投球フォーム"
+                            placeholder="オーバースロー" /></div>
+                    <div class="field"><label>先発登板数</label><input type="number" step="1" data-label="先発登板数"
+                            data-unit="試合" placeholder="26" /></div>
+                    <div class="field"><label>救援登板数</label><input type="number" step="1" data-label="救援登板数"
+                            data-unit="試合" placeholder="0" /></div>
+                    <div class="field"><label>登板数（合計）</label><input type="number" step="1" data-label="登板数"
+                            data-unit="試合" placeholder="26" /></div>
+                    <div class="field"><label>投球イニング数</label><input type="number" step="0.1" data-label="投球イニング数"
+                            data-unit="回" placeholder="175.1" /></div>
+                    <div class="field"><label>ホールド数</label><input type="number" step="1" data-label="ホールド数"
+                            data-unit="H" placeholder="0" /></div>
+                    <div class="field"><label>セーブ数</label><input type="number" step="1" data-label="セーブ数" data-unit="S"
+                            placeholder="0" /></div>
+                    <div class="field"><label>回またぎ頻度</label><input type="text" data-label="回またぎ頻度" placeholder="ほぼなし" />
+                    </div>
+                    <div class="field"><label>主な登板間隔</label><input type="text" data-label="主な登板間隔" placeholder="中6日" />
+                    </div>
+                    <div class="field"><label>怪我・離脱歴</label><input type="text" data-label="怪我・離脱歴" placeholder="離脱なし" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>2. 基礎投手成績・球速・変化球</h2>
+                <div class="grid">
+                    <div class="field"><label>防御率</label><input type="number" step="0.01" data-label="防御率"
+                            placeholder="2.15" /></div>
+                    <div class="field"><label>勝利数</label><input type="number" step="1" data-label="勝利数" data-unit="勝"
+                            placeholder="15" /></div>
+                    <div class="field"><label>敗戦数</label><input type="number" step="1" data-label="敗戦数" data-unit="敗"
+                            placeholder="5" /></div>
+                    <div class="field"><label>奪三振</label><input type="number" step="1" data-label="奪三振" data-unit="個"
+                            placeholder="185" /></div>
+                    <div class="field"><label>与四球</label><input type="number" step="1" data-label="与四球" data-unit="個"
+                            placeholder="38" /></div>
+                    <div class="field"><label>与死球</label><input type="number" step="1" data-label="与死球" data-unit="個"
+                            placeholder="4" /></div>
+                    <div class="field"><label>被安打</label><input type="number" step="1" data-label="被安打" data-unit="本"
+                            placeholder="130" /></div>
+                    <div class="field"><label>被本塁打</label><input type="number" step="1" data-label="被本塁打" data-unit="本"
+                            placeholder="9" /></div>
+                    <div class="field"><label>失点</label><input type="number" step="1" data-label="失点" data-unit="点"
+                            placeholder="45" /></div>
+                    <div class="field"><label>自責点</label><input type="number" step="1" data-label="自責点" data-unit="点"
+                            placeholder="42" /></div>
+                    <div class="field"><label>ストレート平均球速</label><input type="number" step="any" data-label="ストレート平均球速"
+                            data-unit="km/h" placeholder="149" /></div>
+                    <div class="field"><label>ストレート最高球速</label><input type="number" step="any" data-label="ストレート最高球速"
+                            data-unit="km/h" placeholder="156" /></div>
+                    <div class="field"><label>BB%（与四球率）</label><input type="number" step="any" data-label="BB%"
+                            data-unit="%" placeholder="5.5" /></div>
+                    <div class="field"><label>K/BB</label><input type="number" step="any" data-label="K/BB"
+                            placeholder="4.87" /></div>
+                    <div class="field"><label>暴投数</label><input type="number" step="1" data-label="暴投数" data-unit="個"
+                            placeholder="3" /></div>
+                    <div class="field"><label>ボーク数</label><input type="number" step="1" data-label="ボーク数" data-unit="個"
+                            placeholder="0" /></div>
+                    <div class="field"><label>先発時 平均投球数</label><input type="number" step="any" data-label="先発時 平均投球数"
+                            data-unit="球" placeholder="105" /></div>
+                    <div class="field"><label>先発時 平均イニング</label><input type="number" step="0.1" data-label="先発時 平均イニング"
+                            data-unit="回" placeholder="6.7" /></div>
+                    <div class="field"><label>完投数</label><input type="number" step="1" data-label="完投数" data-unit="試合"
+                            placeholder="3" /></div>
+                    <div class="field"><label>完封数</label><input type="number" step="1" data-label="完封数" data-unit="試合"
+                            placeholder="2" /></div>
+                </div>
+
+                <div class="pitch-section field-mt">
+                    <div class="pitch-header">
+                        <label class="pitch-section-title">持ち球・変化球データ（1行1球種・追加可能）</label>
+                        <button type="button" class="add-pitch-btn" onclick="addPitchRow()">＋ 球種を追加</button>
+                    </div>
+                    <div id="pitchList" class="pitch-list"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>3. 特殊能力判定用（シチュエーション別）</h2>
+                <div class="grid">
+                    <div class="field"><label>ランナーなし 被打率</label><input type="number" step="0.001"
+                            data-label="ランナーなし 被打率" data-format="avg" placeholder="0.225" /></div>
+                    <div class="field"><label>ランナーなし 被OPS</label><input type="number" step="0.001"
+                            data-label="ランナーなし 被OPS" data-format="avg" placeholder="0.610" /></div>
+                    <div class="field"><label>得点圏 被打率</label><input type="number" step="0.001" data-label="得点圏 被打率"
+                            data-format="avg" placeholder="0.175" /></div>
+                    <div class="field"><label>得点圏 被OPS</label><input type="number" step="0.001" data-label="得点圏 被OPS"
+                            data-format="avg" placeholder="0.490" /></div>
+                    <div class="field"><label>ランナー1塁時 被打率</label><input type="number" step="0.001"
+                            data-label="ランナー1塁時 被打率" data-format="avg" placeholder="0.210" /></div>
+                    <div class="field"><label>クイックタイム</label><input type="number" step="any" data-label="クイックタイム"
+                            data-unit="秒" placeholder="1.12" /></div>
+                    <div class="field"><label>盗塁阻止率</label><input type="number" step="any" data-label="盗塁阻止率"
+                            data-unit="%" placeholder="38" /></div>
+                    <div class="field"><label>対右打者 被打率</label><input type="number" step="0.001" data-label="対右打者 被打率"
+                            data-format="avg" placeholder="0.205" /></div>
+                    <div class="field"><label>対右打者 被OPS</label><input type="number" step="0.001" data-label="対右打者 被OPS"
+                            data-format="avg" placeholder="0.560" /></div>
+                    <div class="field"><label>対左打者 被打率</label><input type="number" step="0.001" data-label="対左打者 被打率"
+                            data-format="avg" placeholder="0.215" /></div>
+                    <div class="field"><label>対左打者 被OPS</label><input type="number" step="0.001" data-label="対左打者 被OPS"
+                            data-format="avg" placeholder="0.590" /></div>
+                    <div class="field"><label>ゴロ率（GB%）</label><input type="number" step="any" data-label="ゴロ率(GB%)"
+                            data-unit="%" placeholder="52" /></div>
+                    <div class="field"><label>フライ率（FB%）</label><input type="number" step="any" data-label="フライ率(FB%)"
+                            data-unit="%" placeholder="28" /></div>
+                    <div class="field"><label>HR/9</label><input type="number" step="any" data-label="HR/9"
+                            placeholder="0.46" /></div>
+                    <div class="field"><label>HR/FB</label><input type="number" step="any" data-label="HR/FB"
+                            data-unit="%" placeholder="8.5" /></div>
+                    <div class="field"><label>平均被打球速度</label><input type="number" step="any" data-label="平均被打球速度"
+                            data-unit="km/h" placeholder="138" /></div>
+                    <div class="field"><label>1〜2回 失点率</label><input type="number" step="any" data-label="1〜2回 失点率"
+                            placeholder="1.20" /></div>
+                    <div class="field"><label>7回以降・100球超 傾向</label><input type="text" data-label="終盤・100球超の傾向"
+                            placeholder="終盤でも152km/h計測" /></div>
+                    <div class="field"><label>ストライク率</label><input type="number" step="any" data-label="ストライク率"
+                            data-unit="%" placeholder="65" /></div>
+                    <div class="field"><label>牽制アウト数</label><input type="number" step="1" data-label="牽制アウト数"
+                            data-unit="個" placeholder="3" /></div>
+                    <div class="field"><label>投手失策数</label><input type="number" step="1" data-label="投手失策数"
+                            data-unit="個" placeholder="0" /></div>
+                    <div class="field"><label>打率（二刀流・打撃時）</label><input type="number" step="0.001" data-label="打撃時 打率"
+                            data-format="avg" placeholder="0.180" /></div>
+                    <div class="field"><label>本塁打（二刀流・打撃時）</label><input type="number" step="1" data-label="打撃時 本塁打"
+                            data-unit="本" placeholder="1" /></div>
+                    <div class="field"><label>50m走タイム</label><input type="number" step="any" data-label="50m走タイム"
+                            data-unit="秒" placeholder="6.1" /></div>
+                    <div class="field"><label>遠投距離</label><input type="number" step="any" data-label="遠投距離"
+                            data-unit="m" placeholder="105" /></div>
+                </div>
+                <div class="grid-wide field-mt">
+                    <div class="field">
+                        <label>その他投球スタイル・要望（自由記述）</label>
+                        <textarea data-label="投球スタイル・要望"
+                            placeholder="低めへの制球と落差の大きいフォークで三振を奪うエース格。ピンチに強く球持ちが良いイメージ。"></textarea>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <!-- ==================== 出力エリア ==================== -->
+        <div class="output-card">
+            <div class="output-header">
+                <h2>📋 出力テキスト（コピーしてチャットに貼付）</h2>
+                <div class="btn-group">
+                    <button type="button" class="reset-btn" onclick="resetCurrentForm()">リセット</button>
+                    <button type="button" class="copy-btn" onclick="copyOutput()">コピーする</button>
+                </div>
+            </div>
+            <textarea id="outputText" readonly placeholder="上の項目を入力すると、ここに査定用データが自動生成されます..."></textarea>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">コピーしました！チャット欄に貼り付けてください</div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
